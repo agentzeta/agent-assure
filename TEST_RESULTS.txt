@@ -1,0 +1,38 @@
+Local execution 28 November 2026. Not a security audit.
+test_bool_amount (test_engine.Tests.test_bool_amount) ... ok
+test_concurrent_capacity (test_engine.Tests.test_concurrent_capacity) ... ok
+test_cross_org (test_engine.Tests.test_cross_org) ... ok
+test_expiry (test_engine.Tests.test_expiry) ... ok
+test_failed_releases (test_engine.Tests.test_failed_releases) ... ok
+test_fence (test_engine.Tests.test_fence) ... ok
+test_happy (test_engine.Tests.test_happy) ... ok
+test_hash_chain (test_engine.Tests.test_hash_chain) ... ok
+test_idempotency (test_engine.Tests.test_idempotency) ... ok
+test_modified_intent (test_engine.Tests.test_modified_intent) ... ok
+test_new_id_same_intent (test_engine.Tests.test_new_id_same_intent) ... ok
+test_reconcile_after_revoke (test_engine.Tests.test_reconcile_after_revoke) ... ok
+test_restart (test_engine.Tests.test_restart) ... ok
+test_revoke (test_engine.Tests.test_revoke) ... ok
+test_self_approval (test_engine.Tests.test_self_approval) ... ok
+test_tamper (test_engine.Tests.test_tamper) ... ok
+test_terminal_conflict (test_engine.Tests.test_terminal_conflict) ... ok
+test_unknown_holds_reserve (test_engine.Tests.test_unknown_holds_reserve) ... ok
+test_version_change (test_engine.Tests.test_version_change) ... ok
+test_boolean_fence (test_hardening.Hardening.test_boolean_fence) ... ok
+test_cross_currency_totals (test_hardening.Hardening.test_cross_currency_totals) ... ok
+test_currency (test_hardening.Hardening.test_currency) ... ok
+test_deleted_middle_event (test_hardening.Hardening.test_deleted_middle_event) ... ok
+test_export_redacted (test_hardening.Hardening.test_export_redacted) ... ok
+test_future_fence (test_hardening.Hardening.test_future_fence) ... ok
+test_large_amount (test_hardening.Hardening.test_large_amount) ... ok
+test_mandate_expiry (test_hardening.Hardening.test_mandate_expiry) ... ok
+test_nan_ttl (test_hardening.Hardening.test_nan_ttl) ... ok
+test_new_approval_same_intent (test_hardening.Hardening.test_new_approval_same_intent) ... ok
+test_receipt_conflict (test_hardening.Hardening.test_receipt_conflict) ... ok
+test_repeated_reconcile (test_hardening.Hardening.test_repeated_reconcile) ... ok
+test_rotation_type (test_hardening.Hardening.test_rotation_type) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.033s
+
+OK

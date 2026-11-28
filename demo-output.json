@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.2",
+  "synthetic_reference": true,
+  "operations": [
+    {
+      "operation_id": "op-1",
+      "intent_digest": "133a2a80229e3f8996ba82025d8bb52aa4912efd43c1dbf7ec0c12d53a7543fa",
+      "declared_version": "v1",
+      "state": "CONFIRMED",
+      "amount_minor": 6000,
+      "currency": "USD",
+      "receipt_present": true
+    }
+  ],
+  "exposure_by_currency": {
+    "USD": {
+      "reserved_minor": 0,
+      "spent_minor": 6000
+    }
+  },
+  "local_chain_consistent": true,
+  "event_count": 5,
+  "local_head": "4a81bb73fdb367cfca963cfce729aba72e6daae8b79f00201a6b448ad2143139",
+  "independent_anchor": false,
+  "identity_assurance": "declared by local operator",
+  "limits": [
+    "No proof of log completeness or non-bypass",
+    "No premium or coverage recommendation",
+    "Provider observations are operator-supplied",
+    "Digest linkage can reveal correlations"
+  ]
+}
