@@ -11,11 +11,12 @@ AgentAssure connects an approved intent to a durable obligation record. It check
 ```sh
 python3 -m unittest discover -s tests -v
 python3 demo.py
+python3 multi_agent_demo.py
 python3 -m http.server 8000
 ```
 Open http://localhost:8000 for the static demonstration, or use the GitHub Pages deployment when enabled: https://agentzeta.github.io/agent-assure/. The trace uses synthetic data; it does not call the engine from the browser.
 
-44 tests cover currency binding, expiry, changed intent, exact fencing, duplicate intent, concurrent capacity, restart, reconciliation after revocation, repeated/contradictory receipts and redacted evidence.
+56 tests cover currency binding, expiry, changed intent, exact fencing, duplicate intent, concurrent capacity, restart, reconciliation after revocation, repeated/contradictory receipts and redacted evidence.
 
 ## Service
 Set distinct AA_ADMIN_TOKEN and AA_AGENT_TOKEN environment variables and run `python3 -m agentassure.server`. It binds to loopback only. Admin creates mandates/approvals and supplies reconciliation observations. Agent dispatch requires its separate token. These shared local roles are not per-tenant production identities. See docs/API.md.
@@ -41,4 +42,8 @@ Run `python3 packet_demo.py` for the v0.3 packet separating authorization from l
 
 ## Current implementation boundary
 
-The stack is Python 3.11+, SQLite, the Python standard library and `unittest`; the live walkthrough is static HTML/JavaScript. There are 44 passing local tests as of 29 November 2026. Two customer hypotheses remain unvalidated: finance/payment operators piloting agents, and broker or enterprise-risk teams preparing agent-control reviews. Insurer adoption remains unvalidated.
+The stack is Python 3.11+, SQLite, the Python standard library and `unittest`; the live walkthrough is static HTML/JavaScript. There are 56 passing local tests as of 29 November 2026. Two customer hypotheses remain unvalidated: finance/payment operators piloting agents, and broker or enterprise-risk teams preparing agent-control reviews. Insurer adoption remains unvalidated.
+
+## Governed runtime controls
+
+`agentassure.controls.GovernedEngine` adds credential-handle isolation, per-action and rolling limits, independent checkpoints, expiring deny entries with appeal, delayed limit relaxation, immediate tightening and aggregate manager/worker capacity. See `docs/RUNTIME_CONTROLS.md`. These are local reference controls, not proof of non-bypass or production security.
