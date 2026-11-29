@@ -8,7 +8,7 @@
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 22px 60px rgba(0,0,0,.18);backdrop-filter:blur(14px)}h2{font-size:1.1rem;margin:0 0 12px}.step h3{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.02em}.step p,.muted{color:var(--muted)}.btn{background:var(--lime);color:#102000;border:0;border-radius:999px;padding:10px 16px;margin:0 8px 8px 0;font-weight:720}.btn.alt{background:transparent;color:var(--cyan);border:1px solid rgba(89,217,255,.45)}.btn.bad{background:transparent;color:var(--bad);border:1px solid rgba(255,143,154,.46)}.btn:disabled{opacity:.45}.result{padding:12px 14px;border-radius:10px;margin:12px 0;font-weight:680}.result.ok{background:rgba(142,230,181,.11);color:var(--ok);border:1px solid rgba(142,230,181,.22)}.result.no{background:rgba(255,143,154,.1);color:var(--bad);border:1px solid rgba(255,143,154,.2)}table{width:100%;border-collapse:collapse;font-size:.94rem}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:520}.log{font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:250px;overflow:auto;background:rgba(1,8,16,.56);border:1px solid var(--line);padding:12px;border-radius:11px;word-break:break-all;color:#b6d5eb}.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.73rem;font-weight:800;letter-spacing:.05em}.chip.ok{background:rgba(142,230,181,.12);color:var(--ok)}.chip.no{background:rgba(255,143,154,.1);color:var(--bad)}.att{font-size:.92rem;margin:6px 0}label{display:inline-flex;gap:8px;align-items:center;margin:0 14px 12px 0;color:var(--muted)}input{background:#091522;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px}.footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}
 </style></head>
 <body><div class="wrap">
-<nav class="nav"><div class="brand">Agent<span>Assure</span></div><div class="navlinks"><a href="#controls">Controls</a><a href="#demo">Live simulation</a><a href="https://github.com/agentzeta/agent-assure">Repository</a></div></nav>
+<nav class="nav"><div class="brand">Agent<span>Assure</span></div><div class="navlinks"><a href="#controls">Controls</a><a href="#demo">Live simulation</a><a href="#evidence">Evidence packet</a><a href="https://github.com/agentzeta/agent-assure">Repository</a></div></nav>
 <header class="hero"><div><div class="eyebrow">Authority before action</div><h1>Give agents limits that survive the prompt.</h1><p>Exact-intent approval, shared exposure controls and durable reconciliation for consequential agent actions.</p></div><aside class="heroaside"><div class="metric"><strong>56</strong><span>local tests passing</span></div><div class="metric"><strong>11</strong><span>guided failure scenarios</span></div><div class="metric"><strong>0</strong><span>real payments moved</span></div></aside></header>
 <div class="banner"><strong>Reference prototype.</strong> This page simulates the Python engine and calls no payment provider. Software identity is declared, credentials are represented by handles, and local hash consistency does not prove completeness or non-bypass. <a href="https://github.com/agentzeta/agent-assure">Inspect the code and tests.</a></div>
 <div class="stack" id="controls"><div><strong>Exact intent</strong>Payee, amount, resource and version remain bound.</div><div><strong>Shared authority</strong>Manager and workers consume one aggregate capacity.</div><div><strong>Unknown outcomes</strong>Exposure remains reserved until authoritative resolution.</div><div><strong>Governed change</strong>Relaxation waits; tightening applies immediately.</div></div>
@@ -39,7 +39,28 @@
  <div class="card"><h2>Mandate</h2><table id="state"></table></div>
  <div class="card" style="margin-top:18px"><h2>Attempts</h2><div id="attempts" class="muted">None yet.</div></div>
  <div class="card" style="margin-top:18px"><h2>Hash-chained record <span id="vbadge"></span></h2><div class="log" id="log">empty</div></div>
-</div></div><footer class="footer"><span>AgentAssure · local reference implementation</span><span>frontierstack@proton.me</span></footer></div>
+</div></div><section id="evidence" style="margin-top:64px">
+<div class="sectionhead"><div><div class="eyebrow">Evidence without overclaim</div><h2>Authorization is only one part of a claim</h2></div><p>An authorization record asks whether an action was permitted. An insurance or incident review must also establish loss, causation, liability and policy response.</p></div>
+<div class="grid">
+ <div class="card"><h2>What this prototype can show</h2><table>
+  <tr><th>Authority</th><td>Mandate status and policy epoch at dispatch</td></tr>
+  <tr><th>Intent</th><td>Digest of the exact proposed action</td></tr>
+  <tr><th>Identity</th><td>Declared version; measured identity is not implemented</td></tr>
+  <tr><th>Effect</th><td>Provider operation identifier and observed outcome</td></tr>
+  <tr><th>Exposure</th><td>Amount reserved while outcome remains unknown</td></tr>
+ </table></div>
+ <div class="card"><h2>What remains outside the gateway</h2><table>
+  <tr><th>Loss</th><td>Whether compensable loss occurred</td></tr>
+  <tr><th>Causation</th><td>Which event or actor caused that loss</td></tr>
+  <tr><th>Liability</th><td>Which party bears legal responsibility</td></tr>
+  <tr><th>Coverage</th><td>Whether policy wording responds</td></tr>
+  <tr><th>Completeness</th><td>Whether all relevant evidence was captured</td></tr>
+ </table></div>
+</div>
+<div class="card" style="margin-top:18px"><h2>Proposed evidence packet fields</h2><p class="muted">The following fields are a proposed schema. They are not all implemented, independently verified or suitable for customer records without retention and redaction review.</p>
+<div class="log" style="max-height:none">obligation_id · observation_source · observed_at · policy_epoch_at_dispatch · declared_version · measured_identity_assurance · intent_digest · provider_operation_id · finality_basis · unresolved_exposure · evidence_gaps · retention_policy · export_recipient</div>
+<button class="btn alt" id="exportPacket" style="margin-top:14px">Export synthetic packet</button></div>
+</section><footer class="footer"><span>AgentAssure · local reference implementation</span><span>frontierstack@proton.me</span></footer></div>
 <script>
 const sha256=(()=>{const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push(n);const fr=x=>Math.floor((x-Math.floor(x))*4294967296)>>>0;
 const K=P.map(p=>fr(Math.cbrt(p))),H0=P.slice(0,8).map(p=>fr(Math.sqrt(p)));const R=(x,n)=>(x>>>n)|(x<<(32-n));
@@ -115,5 +136,9 @@ function render(){renderStep();const m=E.m;
  $("attempts").innerHTML=attempts.length?attempts.slice().reverse().map(a=>`<div class="att"><span class="chip ${a.ok?"ok":"no"}">${a.ok?"ALLOWED":"BLOCKED"}</span> ${esc(a.label)}: ${esc(a.msg)}</div>`).join(""):"None yet.";
  $("log").textContent=E.events.map((e,i)=>`#${i+1} ${e.hash.slice(0,16)}  prev ${e.prev.slice(0,8)}  ${e.body}`).join("\n")||"empty";
  $("vbadge").innerHTML=verified===null?"":`<span class="chip ${verified?"ok":"no"}">${verified?"VERIFIED":"BROKEN"}</span>`}
+document.getElementById("exportPacket").addEventListener("click",()=>{
+ const packet={schema_version:"0.1-proposed",synthetic:true,obligation_id:curOp||null,observation_source:"browser-simulation",observed_at:new Date().toISOString(),policy_epoch_at_dispatch:E.m.epoch,declared_version:E.m.version,measured_identity_assurance:"not-implemented",intent_digest:lastAp?digest(cur()).slice(0,24):null,provider_operation_id:curOp,finality_basis:"synthetic-operator-receipt",unresolved_exposure:E.m.reserved,evidence_gaps:["no measured identity","no real provider","no loss or causation analysis"],retention_policy:"not-assigned",export_recipient:"demo-user"};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:"application/json"}));a.download="agentassure-synthetic-evidence-packet.json";a.click();URL.revokeObjectURL(a.href);
+});
 render();
 </script></body></html>
