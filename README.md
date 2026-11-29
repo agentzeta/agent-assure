@@ -13,7 +13,7 @@ python3 -m unittest discover -s tests -v
 python3 demo.py
 python3 -m http.server 8000
 ```
-Open http://localhost:8000 for the static demonstration. The trace uses synthetic data; it does not call the engine from the browser.
+Open http://localhost:8000 for the static demonstration, or use the GitHub Pages deployment when enabled: https://agentzeta.github.io/agent-assure/. The trace uses synthetic data; it does not call the engine from the browser.
 
 44 tests cover currency binding, expiry, changed intent, exact fencing, duplicate intent, concurrent capacity, restart, reconciliation after revocation, repeated/contradictory receipts and redacted evidence.
 
@@ -30,3 +30,15 @@ Fresh database required for version 0.3. No automatic migration from previous pr
 
 ## Evidence packet
 Run `python3 packet_demo.py` for the v0.3 packet separating authorization from loss, causation, liability and policy response. See docs/EVIDENCE_PACKET.md.
+
+
+## Live walkthrough and presentation
+
+- `docs/index.html` is a dependency-free browser simulation of the engine rules. It is not the Python engine and moves no money.
+- `DEMO_SCRIPT.md` gives the 11-step talk track and honest Q&A.
+- `presentation/AgentAssure_INSEAD_2027.pptx` is an editable application deck.
+- `docs/AGENTGUARD_REVIEW.md` compares the public NEAR AgentGuard project and separates implemented controls from roadmap ideas.
+
+## Current implementation boundary
+
+The stack is Python 3.11+, SQLite, the Python standard library and `unittest`; the live walkthrough is static HTML/JavaScript. There are 44 passing local tests as of 29 November 2026. Two customer hypotheses remain unvalidated: finance/payment operators piloting agents, and broker or enterprise-risk teams preparing agent-control reviews. Insurer adoption remains unvalidated.
