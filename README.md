@@ -95,3 +95,13 @@ The reference boundary can sit in front of payment, procurement, messaging or re
 ## Contact
 
 Arifa Khan · frontierstack@proton.me
+
+
+## Public repository boundary
+
+This repository is the stable public application and evaluation surface used for external review. It contains a static demonstration, disclosed reference behaviour, black-box scenarios, limitations and reproducible tests. Production adapters, attestation experiments, unpublished protocol mechanisms, patent-support material and internal strategy are maintained separately.
+
+The public demo distinguishes authorization evidence from insurance or incident conclusions. It can record whether an action matched a mandate and what outcome was observed; it does not determine loss, causation, liability or coverage.
+
+- **Live demonstration:** https://agentzeta.github.io/agent-assure/
+- **Contact:** frontierstack@proton.me
