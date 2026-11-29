@@ -1,0 +1,8 @@
+# Evidence packet v0.3
+Run `python3 packet_demo.py`. `build_packet(engine, export_recipient, retention_days=30)` produces an allowlisted review packet. The local HTTP `/evidence` endpoint remains the v0.2 summary; the richer export is an explicit Python call with a named recipient.
+
+Each operation includes obligation_id, observation_source, observed_at, policy_epoch_at_dispatch, declared_version, measured_identity_assurance, intent_digest, provider_operation_id, finality_basis, unresolved_exposure, evidence_gaps, retention_policy, export_recipient and outcome. Obligation identity is the caller-supplied local operation ID; global business deduplication is not implemented. Epoch and version capture dispatch state, not the current rotated mandate. Missing legacy context is null/unavailable, never inferred from today's state.
+
+Authorization evidence is separate from loss, causation, liability and policy response. Those four review questions start NOT_ASSESSED. No state transition automatically changes them. Observations identify a local operator or simulated adapter, not a verified external witness. No cryptographic workload measurement occurs.
+
+Exports omit raw beneficiary, intent, receipt and approver. Remaining identifiers and digests can correlate records, and recipient names can themselves be personal data. This is not anonymization. Retention is a declared recipient obligation and expiry date; deletion, legal holds and downstream erasure are not enforced. Use synthetic inputs until a data controller approves purpose, access, retention, legal holds, recipient terms and operational deletion procedures. A named recipient is not authentication. Reconciliation provenance is stored locally; it is not a signed provider attestation.

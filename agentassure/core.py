@@ -12,6 +12,7 @@ class Engine:
             CREATE TABLE IF NOT EXISTS mandates(id TEXT PRIMARY KEY,org TEXT,agent TEXT,version TEXT,resource TEXT,operation TEXT,capacity INTEGER,currency TEXT NOT NULL,expires REAL NOT NULL,spent INTEGER DEFAULT 0,reserved INTEGER DEFAULT 0,epoch INTEGER DEFAULT 1,active INTEGER DEFAULT 1,fence INTEGER DEFAULT 1);
             CREATE TABLE IF NOT EXISTS approvals(id TEXT PRIMARY KEY,mid TEXT,hash TEXT,epoch INTEGER,expires REAL,approver TEXT);
             CREATE TABLE IF NOT EXISTS actions(id TEXT PRIMARY KEY,mid TEXT,hash TEXT,intent TEXT,status TEXT,amount INTEGER,receipt TEXT);
+            CREATE TABLE IF NOT EXISTS action_context(id TEXT PRIMARY KEY,dispatch_epoch INTEGER,dispatched_at REAL,observation_source TEXT,observed_at REAL,provider_operation_id TEXT,finality_basis TEXT);
             CREATE TABLE IF NOT EXISTS events(seq INTEGER PRIMARY KEY AUTOINCREMENT,body TEXT,prev TEXT,hash TEXT);
             """)
     @contextmanager
@@ -67,10 +68,12 @@ class Engine:
             n=intent['amount']
             if m['spent']+m['reserved']+n>m['capacity']:raise Denied('insufficient capacity')
             c.execute('UPDATE mandates SET reserved=reserved+? WHERE id=?',(n,mid))
+            c.execute('INSERT INTO action_context VALUES(?,?,?,?,?,?,?)',(opid,m['epoch'],time.time(),'simulated_adapter',time.time(),None,'unresolved'))
             # This prototype dispatches only to an in-process simulated adapter.
             c.execute('INSERT INTO actions VALUES(?,?,?,?,?,?,?)',(opid,mid,digest(intent),canon(intent),'UNKNOWN',n,None));self.event(c,'simulated_dispatch',{'id':opid,'intent':digest(intent)})
             return dict(c.execute('SELECT * FROM actions WHERE id=?',(opid,)).fetchone())
-    def reconcile(self,opid,outcome,receipt):
+    def reconcile(self,opid,outcome,receipt,observation_source="local_operator",provider_operation_id=None,finality_basis="operator_assertion"):
+        if observation_source not in ("local_operator","simulated_adapter") or finality_basis not in ("operator_assertion","simulated_confirmation") or (provider_operation_id is not None and (type(provider_operation_id)!=str or not provider_operation_id or len(provider_operation_id)>256)):raise Denied("unsupported observation provenance")
         if outcome not in ('CONFIRMED','FAILED') or type(receipt)!=str or not receipt or len(receipt)>1024:raise Denied('verified outcome and receipt required')
         with self.tx() as c:
             a=c.execute('SELECT * FROM actions WHERE id=?',(opid,)).fetchone()
@@ -79,6 +82,7 @@ class Engine:
                 if a['status']!=outcome or a['receipt']!=receipt:raise Denied('terminal observation conflict')
                 return dict(a)
             c.execute('UPDATE mandates SET reserved=reserved-?,spent=spent+? WHERE id=?',(a['amount'],a['amount'] if outcome=='CONFIRMED' else 0,a['mid']))
+            c.execute('UPDATE action_context SET observation_source=?,observed_at=?,provider_operation_id=?,finality_basis=? WHERE id=?',(observation_source,time.time(),provider_operation_id,finality_basis,opid));
             c.execute('UPDATE actions SET status=?,receipt=? WHERE id=?',(outcome,receipt,opid));self.event(c,'reconcile',{'id':opid,'outcome':outcome,'receipt':receipt})
             return dict(c.execute('SELECT * FROM actions WHERE id=?',(opid,)).fetchone())
     def rotate(self,mid,version=None,revoke=False):
@@ -88,7 +92,7 @@ class Engine:
             if not m:raise Denied('unknown mandate')
             c.execute('UPDATE mandates SET version=?,epoch=epoch+1,fence=fence+1,active=? WHERE id=?',(version or m['version'],0 if revoke else m['active'],mid));self.event(c,'rotate',{'id':mid,'revoked':revoke})
     def snapshot(self):
-        with self.tx() as c:return {t:[dict(x) for x in c.execute('SELECT * FROM '+t+(' ORDER BY seq' if t=='events' else ' ORDER BY id'))] for t in ('mandates','actions','events')}
+        with self.tx() as c:return {t:[dict(x) for x in c.execute('SELECT * FROM '+t+(' ORDER BY seq' if t=='events' else ' ORDER BY id'))] for t in ('mandates','actions','events','action_context')}
     def verify(self):
         prev='GENESIS'
         for seq,e in enumerate(self.snapshot()['events'],1):

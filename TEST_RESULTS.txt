@@ -1,4 +1,4 @@
-Local execution 28 November 2026. Not a security audit.
+Local execution 29 November 2026. Not a security audit.
 test_bool_amount (test_engine.Tests.test_bool_amount) ... ok
 test_concurrent_capacity (test_engine.Tests.test_concurrent_capacity) ... ok
 test_cross_org (test_engine.Tests.test_cross_org) ... ok
@@ -31,8 +31,20 @@ test_new_approval_same_intent (test_hardening.Hardening.test_new_approval_same_i
 test_receipt_conflict (test_hardening.Hardening.test_receipt_conflict) ... ok
 test_repeated_reconcile (test_hardening.Hardening.test_repeated_reconcile) ... ok
 test_rotation_type (test_hardening.Hardening.test_rotation_type) ... ok
+test_all_fields (test_packet.PacketTests.test_all_fields) ... ok
+test_bad_retention (test_packet.PacketTests.test_bad_retention) ... ok
+test_cannot_claim_verified_source (test_packet.PacketTests.test_cannot_claim_verified_source) ... ok
+test_confirmed_not_covered (test_packet.PacketTests.test_confirmed_not_covered) ... ok
+test_epoch_survives_rotation (test_packet.PacketTests.test_epoch_survives_rotation) ... ok
+test_no_recipient (test_packet.PacketTests.test_no_recipient) ... ok
+test_not_measured (test_packet.PacketTests.test_not_measured) ... ok
+test_provider_observation (test_packet.PacketTests.test_provider_observation) ... ok
+test_redaction (test_packet.PacketTests.test_redaction) ... ok
+test_restart (test_packet.PacketTests.test_restart) ... ok
+test_retention_not_claimed (test_packet.PacketTests.test_retention_not_claimed) ... ok
+test_unknown_reserves (test_packet.PacketTests.test_unknown_reserves) ... ok
 
 ----------------------------------------------------------------------
-Ran 32 tests in 0.033s
+Ran 44 tests in 0.039s
 
 OK

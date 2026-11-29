@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "agent-assure"
-version = "0.2.0"
+version = "0.3.0"
 requires-python = ">=3.10"
 description = "Local-only research prototype; simulated external effects"
 [tool.setuptools.packages.find]
