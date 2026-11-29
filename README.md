@@ -47,3 +47,51 @@ The stack is Python 3.11+, SQLite, the Python standard library and `unittest`; t
 ## Governed runtime controls
 
 `agentassure.controls.GovernedEngine` adds credential-handle isolation, per-action and rolling limits, independent checkpoints, expiring deny entries with appeal, delayed limit relaxation, immediate tightening and aggregate manager/worker capacity. See `docs/RUNTIME_CONTROLS.md`. These are local reference controls, not proof of non-bypass or production security.
+
+
+## Architecture and trust boundary
+
+```text
+proposal → canonical intent → authority checks → capacity reservation → adapter dispatch
+                                      ↓                         ↓
+                               evidence event          UNKNOWN remains reserved
+                                                                ↓
+                                                    verified reconciliation
+```
+
+The proposing agent does not decide whether it is authorised. The gateway evaluates the mandate, exact approval binding, declared runtime version, policy epoch, fence, limits and deny entries before simulated dispatch. The record distinguishes:
+
+- **authorisation evidence** — what action was permitted under which mandate;
+- **operation evidence** — what was dispatched and which provider operation identifier was returned;
+- **outcome evidence** — whether a trusted observation resolved the operation;
+- **review gaps** — identity assurance, provider authenticity, loss, causation, liability and policy response that this prototype does not determine.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `agentassure/` | mandate, approval, reservation, dispatch, reconciliation and evidence logic |
+| `adapters/` | simulated external-effect adapter boundary |
+| `tests/` | 56 automated tests covering state and failure cases |
+| `docs/API.md` | localhost demonstration API |
+| `docs/EVIDENCE_PACKET.md` | review-packet schema and claim boundaries |
+| `docs/RUNTIME_CONTROLS.md` | caps, deny entries, checkpoints and manager/worker controls |
+| `docs/AGENTGUARD_REVIEW.md` | public comparison and design rationale |
+| `docs/index.html` | static guided walkthrough; no engine connection |
+| `presentation/` | editable public venture presentation |
+
+## State and failure semantics
+
+An external response is never interpreted as success merely because dispatch was attempted. A dispatched operation begins as `UNKNOWN`; its exposure remains reserved until an accepted observation establishes a terminal state. Retries with the same logical operation identifier return the existing operation. A materially identical intent under a new operation identifier is blocked after dispatch. Rotation advances the dispatch fence while preserving the ability to reconcile an already-created obligation.
+
+## Evaluation contract
+
+A contribution that changes authority or outcome handling should include a test showing the permitted path and the corresponding denied or unresolved path. Evidence exports must label the source of every observation and must not upgrade declared identity, local hash consistency or operator assertions into independent attestation.
+
+## Intended integrations
+
+The reference boundary can sit in front of payment, procurement, messaging or record-changing tools. A real integration must supply its own identity system, credential isolation, provider-specific idempotency semantics, signed or independently verifiable observations, distributed concurrency control, retention policy and security review.
+
+## Contact
+
+Arifa Khan · frontierstack@proton.me
